@@ -3,6 +3,7 @@
     "version": "3.0.4",
     "private": true,
     "homepage": "https://flowiseai.com",
+    "packageManager": "pnpm@10.7.0",
     "workspaces": [
         "packages/*",
         "flowise",
@@ -57,7 +58,7 @@
         "pretty-quick": "^3.1.3",
         "rimraf": "^3.0.2",
         "run-script-os": "^1.1.6",
-        "turbo": "1.10.16",
+        "turbo": "^2.5.5",
         "typescript": "^5.4.5"
     },
     "pnpm": {

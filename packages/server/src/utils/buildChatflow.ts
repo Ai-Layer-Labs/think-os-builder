@@ -853,7 +853,7 @@ const checkIfStreamValid = async (
 
     let isStreamValid = false
     for (const endingNode of endingNodes) {
-        const endingNodeData = endingNode.data || {} // Ensure endingNodeData is never undefined
+        const endingNodeData = (endingNode.data as any) || {} // Ensure endingNodeData is never undefined
 
         const isEndingNode = endingNodeData?.outputs?.output === 'EndingNode'
 

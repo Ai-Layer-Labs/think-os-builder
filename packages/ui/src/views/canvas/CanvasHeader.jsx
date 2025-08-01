@@ -218,10 +218,15 @@ const CanvasHeader = ({ chatflow, isAgentCanvas, isAgentflowV2, handleSaveFlow, 
         else setFlowDialogOpen(true)
     }
 
-    const onConfirmSaveName = (flowName) => {
+    const onConfirmSaveName = (flowData) => {
         setFlowDialogOpen(false)
         setSavePermission(isAgentCanvas ? 'agentflows:update' : 'chatflows:update')
-        handleSaveFlow(flowName)
+        // Handle both old string format and new object format for compatibility
+        if (typeof flowData === 'string') {
+            handleSaveFlow(flowData)
+        } else {
+            handleSaveFlow(flowData.name, flowData.description)
+        }
     }
 
     useEffect(() => {
@@ -467,7 +472,8 @@ const CanvasHeader = ({ chatflow, isAgentCanvas, isAgentflowV2, handleSaveFlow, 
                 dialogProps={{
                     title: `Save New ${title}`,
                     confirmButtonName: 'Save',
-                    cancelButtonName: 'Cancel'
+                    cancelButtonName: 'Cancel',
+                    flowData: canvas.flowData // Pass current flow data for description extraction
                 }}
                 onCancel={() => setFlowDialogOpen(false)}
                 onConfirm={onConfirmSaveName}

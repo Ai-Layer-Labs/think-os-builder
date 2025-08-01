@@ -1,5 +1,9 @@
 import { Mem0Memory as BaseMem0Memory, Mem0MemoryInput, ClientOptions } from '@mem0/community'
-import { MemoryOptions, SearchOptions } from 'mem0ai'
+// import { MemoryOptions, SearchOptions } from 'mem0ai' // Commented out due to missing module
+
+// Placeholder types to resolve missing imports
+type MemoryOptions = any
+type SearchOptions = any
 import { BaseMessage } from '@langchain/core/messages'
 import { InputValues, MemoryVariables, OutputValues } from '@langchain/core/memory'
 import { ICommonObject, IDatabaseEntity } from '../../../src'
@@ -15,10 +19,11 @@ interface BufferMemoryExtendedInput {
     chatflowid: string
 }
 
-interface NodeFields extends Mem0MemoryInput, Mem0MemoryExtendedInput, BufferMemoryExtendedInput {
+interface NodeFields extends Mem0MemoryInput, BufferMemoryExtendedInput {
     searchOnly: boolean
     useFlowiseChatId: boolean
     input: string
+    orgId: string
 }
 
 class Mem0_Memory implements INode {

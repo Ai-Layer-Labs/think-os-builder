@@ -1,8 +1,24 @@
 import { flatten } from 'lodash'
 import { Embeddings } from '@langchain/core/embeddings'
 import { Document } from '@langchain/core/documents'
-import { CouchbaseVectorStore, CouchbaseVectorStoreArgs } from '@langchain/community/vectorstores/couchbase'
-import { Cluster } from 'couchbase'
+// import { CouchbaseVectorStore, CouchbaseVectorStoreArgs } from '@langchain/community/vectorstores/couchbase' // Commented out due to native build issues
+// import { Cluster } from 'couchbase' // Commented out due to native build issues
+
+// Mock implementations to prevent compilation errors
+class CouchbaseVectorStore {
+    static async fromDocuments(...args: any[]): Promise<any> {
+        throw new Error('Couchbase functionality disabled - native build issues')
+    }
+    static async initialize(...args: any[]): Promise<any> {
+        throw new Error('Couchbase functionality disabled - native build issues')
+    }
+}
+type CouchbaseVectorStoreArgs = any
+class Cluster {
+    static async connect(...args: any[]): Promise<any> {
+        throw new Error('Couchbase functionality disabled - native build issues')
+    }
+}
 import { ICommonObject, INode, INodeData, INodeOutputsValue, INodeParams, IndexingResult } from '../../../src/Interface'
 import { getBaseClasses, getCredentialData, getCredentialParam } from '../../../src/utils'
 import { resolveVectorStoreOrRetriever } from '../VectorStoreUtils'

@@ -103,6 +103,7 @@ const Canvas = () => {
 
     const [lastUpdatedDateTime, setLasUpdatedDateTime] = useState('')
     const [chatflowName, setChatflowName] = useState('')
+    const [chatflowDescription, setChatflowDescription] = useState('')
     const [flowData, setFlowData] = useState('')
 
     // ==============================|| Chatflow API ||============================== //
@@ -207,7 +208,7 @@ const Canvas = () => {
         }
     }
 
-    const handleSaveFlow = async (chatflowName) => {
+    const handleSaveFlow = async (chatflowName, chatflowDescription = '') => {
         if (reactFlowInstance) {
             const nodes = reactFlowInstance.getNodes().map((node) => {
                 const nodeData = cloneDeep(node.data)
@@ -232,11 +233,13 @@ const Canvas = () => {
                     deployed: false,
                     isPublic: false,
                     flowData,
+                    category: chatflowDescription, // Store description in category field for Think OS
                     type: isAgentCanvas ? 'MULTIAGENT' : 'CHATFLOW'
                 }
                 createNewChatflowApi.request(newChatflowBody)
             } else {
                 setChatflowName(chatflowName)
+                setChatflowDescription(chatflowDescription)
                 setFlowData(flowData)
                 getHasChatflowChangedApi.request(chatflow.id, lastUpdatedDateTime)
             }
@@ -470,6 +473,7 @@ const Canvas = () => {
             }
             const updateBody = {
                 name: chatflowName,
+                category: chatflowDescription, // Store description in category field for Think OS
                 flowData
             }
             updateChatflowApi.request(chatflow.id, updateBody)

@@ -12,8 +12,13 @@ import Leads from '@/ui-component/extended/Leads'
 import FollowUpPrompts from '@/ui-component/extended/FollowUpPrompts'
 import FileUpload from '@/ui-component/extended/FileUpload'
 import PostProcessing from '@/ui-component/extended/PostProcessing'
+import GeneralSettings from '@/ui-component/extended/GeneralSettings'
 
 const CHATFLOW_CONFIGURATION_TABS = [
+    {
+        label: 'General',
+        id: 'general'
+    },
     {
         label: 'Security',
         id: 'security'
@@ -133,6 +138,7 @@ const ChatflowConfigurationDialog = ({ show, isAgentCanvas, dialogProps, onCance
                 </Tabs>
                 {filteredTabs.map((item, index) => (
                     <TabPanel key={index} value={tabValue} index={index}>
+                        {item.id === 'general' && <GeneralSettings dialogProps={dialogProps} />}
                         {item.id === 'security' && <Security dialogProps={dialogProps} />}
                         {item.id === 'conversationStarters' ? <StarterPrompts dialogProps={dialogProps} /> : null}
                         {item.id === 'followUpPrompts' ? <FollowUpPrompts dialogProps={dialogProps} /> : null}

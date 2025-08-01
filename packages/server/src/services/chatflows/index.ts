@@ -20,6 +20,233 @@ import { utilGetUploadsConfig } from '../../utils/getUploadsConfig'
 import logger from '../../utils/logger'
 import { checkUsageLimit, updateStorageUsage } from '../../utils/quotaUsage'
 
+// Think OS Enhancement Helper
+async function enhanceWithThinkOSMetadata(chatflows: ChatFlow[]): Promise<any[]> {
+    try {
+        const appServer = getRunningExpressApp()
+        const baseURL = process.env.FLOWISE_URL || 'http://localhost:3000'
+
+        return await Promise.all(
+            chatflows.map(async (chatflow) => {
+                try {
+                    // Parse flow data
+                    const flowData: IReactFlowObject = JSON.parse(chatflow.flowData)
+                    const nodes = flowData.nodes || []
+                    const edges = flowData.edges || []
+
+                    // Check for custom Think OS config
+                    let customThinkOSConfig: any = {}
+                    if (chatflow.apiConfig) {
+                        try {
+                            const apiConfig = JSON.parse(chatflow.apiConfig)
+                            customThinkOSConfig = apiConfig.thinkOS || {}
+                        } catch (e) {
+                            // Ignore JSON parse errors
+                        }
+                    }
+
+                    // Build Think OS metadata with custom overrides
+                    const baseCompatibility = generateCompatibilityInfo(chatflow.type, nodes)
+                    const baseStructure = analyzeFlowStructure(nodes, edges)
+                    const baseRecommendations = generateRecommendations(chatflow.type, nodes)
+
+                    // Extract user-friendly description for Think OS
+                    const thinkOSDescription = extractThinkOSDescription(chatflow, customThinkOSConfig, nodes)
+
+                    const thinkOSMetadata = {
+                        description: thinkOSDescription,
+                        compatibility: {
+                            ...baseCompatibility,
+                            ...(customThinkOSConfig.compatibility || {})
+                        },
+                        api: {
+                            endpoint: `${baseURL}/api/v1/prediction/${chatflow.id}`,
+                            methods: ['POST'],
+                            authentication: !!chatflow.apikeyid,
+                            streaming: await checkStreamingCapability(chatflow),
+                            uploads: await checkUploadCapability(chatflow.id),
+                            ...(customThinkOSConfig.api || {})
+                        },
+                        structure: {
+                            ...baseStructure,
+                            ...(customThinkOSConfig.structure || {})
+                        },
+                        thinkOSReady: customThinkOSConfig.thinkOSReady !== undefined ? customThinkOSConfig.thinkOSReady : true,
+                        recommendations: customThinkOSConfig.recommendations || baseRecommendations,
+                        // Add custom metadata if provided
+                        ...(customThinkOSConfig.custom || {})
+                    }
+
+                    // Return enhanced chatflow
+                    return {
+                        ...chatflow,
+                        thinkOS: thinkOSMetadata
+                    }
+                } catch (error) {
+                    console.warn(`Failed to enhance chatflow ${chatflow.id} with Think OS metadata:`, error)
+                    // Return original chatflow with basic Think OS info
+                    return {
+                        ...chatflow,
+                        thinkOS: {
+                            compatibility: { level: 'Unknown', error: 'Failed to analyze' },
+                            thinkOSReady: false
+                        }
+                    }
+                }
+            })
+        )
+    } catch (error) {
+        console.error('Failed to enhance chatflows with Think OS metadata:', error)
+        return chatflows
+    }
+}
+
+function generateCompatibilityInfo(type: ChatflowType | undefined, nodes: any[]) {
+    const compatibility = {
+        level: 'Basic',
+        score: 0,
+        features: [] as string[],
+        limitations: [] as string[]
+    }
+
+    // Type-based compatibility
+    switch (type) {
+        case 'AGENTFLOW':
+            compatibility.level = 'Excellent'
+            compatibility.score = 95
+            compatibility.features.push('Multi-Agent Workflows', 'Advanced Reasoning', 'Tool Integration')
+            break
+        case 'MULTIAGENT':
+            compatibility.level = 'High'
+            compatibility.score = 85
+            compatibility.features.push('Sequential Agents', 'Agent Coordination')
+            break
+        case 'ASSISTANT':
+            compatibility.level = 'Medium'
+            compatibility.score = 70
+            compatibility.features.push('Custom Assistant', 'Structured Responses')
+            compatibility.limitations.push('Limited agent capabilities')
+            break
+        default:
+            compatibility.level = 'Basic'
+            compatibility.score = 50
+            compatibility.features.push('Basic Chat', 'Simple Workflows')
+            compatibility.limitations.push('No native agent support')
+    }
+
+    // Node-based enhancements
+    const hasAgents = nodes.some((node) => node.data?.category?.includes('Agent'))
+    const hasTools = nodes.some((node) => node.data?.category?.includes('Tool'))
+    const hasMemory = nodes.some((node) => node.data?.category?.includes('Memory'))
+
+    if (hasAgents) {
+        compatibility.features.push('Agent Processing')
+        compatibility.score += 5
+    }
+    if (hasTools) {
+        compatibility.features.push('External Tools')
+        compatibility.score += 5
+    }
+    if (hasMemory) {
+        compatibility.features.push('Memory/Context')
+        compatibility.score += 5
+    }
+
+    return compatibility
+}
+
+function analyzeFlowStructure(nodes: any[], edges: any[]) {
+    return {
+        nodeCount: nodes.length,
+        complexity: nodes.length > 15 ? 'Complex' : nodes.length > 8 ? 'Moderate' : 'Simple',
+        hasAgents: nodes.some((node) => node.data?.category?.includes('Agent')),
+        hasMemory: nodes.some((node) => node.data?.category?.includes('Memory')),
+        hasTools: nodes.some((node) => node.data?.category?.includes('Tool')),
+        edgeCount: edges.length
+    }
+}
+
+function generateRecommendations(type: ChatflowType | undefined, nodes: any[]): string[] {
+    const recommendations = []
+
+    if (type !== 'AGENTFLOW') {
+        recommendations.push('Consider upgrading to AgentFlow for optimal Think OS integration')
+    }
+
+    if (!nodes.some((node) => node.data?.category?.includes('Memory'))) {
+        recommendations.push('Add memory components for better conversation context')
+    }
+
+    if (!nodes.some((node) => node.data?.category?.includes('Tool'))) {
+        recommendations.push('Add tool nodes for external API integration')
+    }
+
+    return recommendations
+}
+
+function extractThinkOSDescription(chatflow: ChatFlow, customConfig: any, nodes: any[]): string {
+    // Priority 1: Use category field as user-set description
+    if (chatflow.category && chatflow.category.trim()) {
+        return chatflow.category.trim()
+    }
+
+    // Priority 2: Custom description from API config (fallback)
+    if (customConfig.description) {
+        return customConfig.description
+    }
+
+    // Priority 3: Extract from system message in flow
+    try {
+        const startNodes = nodes.filter(
+            (node) =>
+                node.data?.name?.toLowerCase().includes('start') ||
+                node.data?.category === 'Input Nodes' ||
+                node.data?.type?.toLowerCase().includes('prompt')
+        )
+
+        for (const node of startNodes) {
+            if (node.data?.inputs?.systemMessage) {
+                const message = node.data.inputs.systemMessage
+                if (typeof message === 'string' && message.length > 0) {
+                    return message.length > 200 ? message.substring(0, 200) + '...' : message
+                }
+            }
+        }
+    } catch (error) {
+        // Ignore parsing errors
+    }
+
+    // Priority 4: Generate from chatflow name and type
+    const typeDescription =
+        {
+            AGENTFLOW: 'Advanced multi-agent workflow',
+            MULTIAGENT: 'Sequential agent system',
+            ASSISTANT: 'AI assistant chatbot',
+            CHATFLOW: 'Conversational AI flow'
+        }[chatflow.type || 'CHATFLOW'] || 'AI chatflow'
+
+    return `${typeDescription}: ${chatflow.name}`
+}
+
+async function checkStreamingCapability(chatflow: ChatFlow): Promise<boolean> {
+    try {
+        // Use existing Flowise streaming validation
+        return await checkIfChatflowIsValidForStreaming(chatflow.id).then((result) => result.isStreaming)
+    } catch {
+        return false
+    }
+}
+
+async function checkUploadCapability(chatflowId: string): Promise<boolean> {
+    try {
+        // Use existing Flowise upload validation
+        const result = await checkIfChatflowIsValidForUploads(chatflowId)
+        return result.isUploadEnabled || false
+    } catch {
+        return false
+    }
+}
+
 // Check if chatflow valid for streaming
 const checkIfChatflowIsValidForStreaming = async (chatflowId: string): Promise<any> => {
     try {
@@ -127,7 +354,13 @@ const deleteChatflow = async (chatflowId: string, orgId: string, workspaceId: st
     }
 }
 
-const getAllChatflows = async (type?: ChatflowType, workspaceId?: string, page: number = -1, limit: number = -1) => {
+const getAllChatflows = async (
+    type?: ChatflowType,
+    workspaceId?: string,
+    page: number = -1,
+    limit: number = -1,
+    includeThinkOS: boolean = false
+) => {
     try {
         const appServer = getRunningExpressApp()
 
@@ -152,10 +385,13 @@ const getAllChatflows = async (type?: ChatflowType, workspaceId?: string, page: 
         if (workspaceId) queryBuilder.andWhere('chat_flow.workspaceId = :workspaceId', { workspaceId })
         const [data, total] = await queryBuilder.getManyAndCount()
 
+        // Enhance with Think OS metadata if requested
+        const enhancedData = includeThinkOS ? await enhanceWithThinkOSMetadata(data) : data
+
         if (page > 0 && limit > 0) {
-            return { data, total }
+            return { data: enhancedData, total }
         } else {
-            return data
+            return enhancedData
         }
     } catch (error) {
         throw new InternalFlowiseError(

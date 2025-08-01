@@ -132,6 +132,6 @@ export class QueueManager {
         this.registerQueue('upsert', upsertionQueue)
 
         const bullboard = createBullBoard([new BullMQAdapter(predictionQueue.getQueue()), new BullMQAdapter(upsertionQueue.getQueue())])
-        this.bullBoardRouter = bullboard.router
+        this.bullBoardRouter = bullboard.router as any
     }
 }

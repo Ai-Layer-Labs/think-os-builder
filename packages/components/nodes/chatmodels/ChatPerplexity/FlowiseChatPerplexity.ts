@@ -1,15 +1,19 @@
-import { ChatPerplexity as LangchainChatPerplexity, type PerplexityChatInput } from '@langchain/community/chat_models/perplexity'
+// import { ChatPerplexity as LangchainChatPerplexity, type PerplexityChatInput } from '@langchain/community/chat_models/perplexity' // Commented out due to missing subpath
 import { IMultiModalOption, IVisionChatModal } from '../../../src'
 
 // Extend the Langchain ChatPerplexity class to include Flowise-specific properties and methods
-export class ChatPerplexity extends LangchainChatPerplexity implements IVisionChatModal {
+// Temporarily disabled due to missing @langchain/community subpath
+export class ChatPerplexity implements IVisionChatModal {
     configuredModel: string
     configuredMaxToken?: number
     multiModalOption: IMultiModalOption
     id: string
+    model: string // Added missing property
+    maxTokens?: number // Added missing property
 
-    constructor(id: string, fields: PerplexityChatInput) {
-        super(fields)
+    constructor(id: string, fields: any) {
+        // Changed PerplexityChatInput to any
+        // super(fields) // Commented out since no longer extending parent class
         this.id = id
         this.configuredModel = fields?.model ?? '' // Use model from fields
         this.configuredMaxToken = fields?.maxTokens

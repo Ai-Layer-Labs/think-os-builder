@@ -993,7 +993,7 @@ export const getVariableValue = async (
             // Replace all occurrence
             if (typeof variableValue === 'object') {
                 // Just get the id of variableValue object if it is agentflow node, to avoid circular JSON error
-                if (Object.prototype.hasOwnProperty.call(variableValue, 'predecessorAgents')) {
+                if (variableValue && Object.prototype.hasOwnProperty.call(variableValue, 'predecessorAgents')) {
                     const nodeId = variableValue['id']
                     variableValue = { id: nodeId }
                 }

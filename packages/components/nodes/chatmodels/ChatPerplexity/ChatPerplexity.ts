@@ -1,4 +1,4 @@
-import { ChatPerplexity as LangchainChatPerplexity, PerplexityChatInput } from '@langchain/community/chat_models/perplexity'
+// import { ChatPerplexity as LangchainChatPerplexity, PerplexityChatInput } from '@langchain/community/chat_models/perplexity' // Commented out due to missing subpath
 import { BaseCache } from '@langchain/core/caches'
 import { ICommonObject, INode, INodeData, INodeOptionsValue, INodeParams } from '../../../src/Interface'
 import { getBaseClasses, getCredentialData, getCredentialParam } from '../../../src/utils'
@@ -25,7 +25,7 @@ class ChatPerplexity_ChatModels implements INode {
         this.icon = 'perplexity.svg'
         this.category = 'Chat Models'
         this.description = 'Wrapper around Perplexity large language models that use the Chat endpoint'
-        this.baseClasses = [this.type, ...getBaseClasses(LangchainChatPerplexity)]
+        this.baseClasses = [this.type, ...getBaseClasses(ChatPerplexity)]
         this.credential = {
             label: 'Connect Credential',
             name: 'credential',
@@ -198,7 +198,7 @@ class ChatPerplexity_ChatModels implements INode {
             throw new Error('Perplexity API Key missing from credential')
         }
 
-        const obj: PerplexityChatInput = {
+        const obj: any = {
             model,
             apiKey,
             streaming: streaming ?? true

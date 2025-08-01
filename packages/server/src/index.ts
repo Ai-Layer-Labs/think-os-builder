@@ -5,7 +5,7 @@ import http from 'http'
 import cookieParser from 'cookie-parser'
 import { DataSource, IsNull } from 'typeorm'
 import { MODE, Platform } from './Interface'
-import { getNodeModulesPackagePath, getEncryptionKey } from './utils'
+import { getEncryptionKey } from './utils'
 import logger, { expressRequestLogger } from './utils/logger'
 import { getDataSource } from './DataSource'
 import { NodesPool } from './NodesPool'
@@ -321,9 +321,9 @@ export class App {
         // Serve UI static
         // ----------------------------------------
 
-        const packagePath = getNodeModulesPackagePath('flowise-ui')
-        const uiBuildPath = path.join(packagePath, 'build')
-        const uiHtmlPath = path.join(packagePath, 'build', 'index.html')
+        // Use direct path to UI build in monorepo structure instead of node_modules
+        const uiBuildPath = path.join(__dirname, '..', '..', 'ui', 'build')
+        const uiHtmlPath = path.join(__dirname, '..', '..', 'ui', 'build', 'index.html')
 
         this.app.use('/', express.static(uiBuildPath))
 
