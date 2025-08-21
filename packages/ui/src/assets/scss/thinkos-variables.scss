@@ -1,0 +1,125 @@
+// ==============================|| THINK OS CSS CUSTOM PROPERTIES ||============================== //
+// This file provides CSS custom properties that match your THINK OS design system
+// Import this in your main styles to maintain consistency
+
+:root {
+  // Core Brand Colors
+  --thinkos-cta-teal: #58bed7;
+  --thinkos-green: #8EE967;
+  --thinkos-white: #F8F8F8;
+  
+  // Background Gradients
+  --thinkos-bg-gradient-top: #0d0d0d;
+  --thinkos-bg-gradient-bottom: #0A0D21;
+  
+  // UI Component Colors
+  --thinkos-nav-bg: #0C0D17;
+  --thinkos-card-bg: #232329;
+  --thinkos-input-bg: #16172B;
+  --thinkos-chat-entry-bg: #0C0D17;
+  --thinkos-button-fill: #16172B;
+  --thinkos-button-stroke: #202034;
+  
+  // Text Colors
+  --thinkos-text-primary: #F8F8F8;
+  --thinkos-text-secondary: #4A4C64;
+  --thinkos-text-muted: #7a7a7a;
+  
+  // Enhanced Gray Scale
+  --thinkos-gray-900: #0b0b0b;
+  --thinkos-gray-850: #111111;
+  --thinkos-gray-800: #121212;
+  --thinkos-gray-750: #181818;
+  --thinkos-gray-700: #202034;
+  --thinkos-gray-650: #1e1e1e;
+  --thinkos-gray-600: #1f1f1f;
+  --thinkos-gray-500: #2a2a2a;
+  --thinkos-gray-400: #7a7a7a;
+  --thinkos-gray-300: #999999;
+  --thinkos-gray-200: #b7b7b7;
+  --thinkos-gray-100: #ccc;
+  --thinkos-gray-50: #e8e8e8;
+  
+  // Teal Scale
+  --thinkos-teal-500: #58bed7;
+  --thinkos-teal-600: #4da8c2;
+  --thinkos-teal-700: #4292ad;
+  
+  // Green Scale
+  --thinkos-green-500: #8EE967;
+  --thinkos-green-600: #7DD856;
+  
+  // Opacity Values
+  --thinkos-opacity-10: 0.1;
+  --thinkos-opacity-20: 0.2;
+  --thinkos-opacity-80: 0.8;
+  --thinkos-opacity-90: 0.9;
+  
+  // Backdrop Filters
+  --thinkos-blur-nav: blur(20px);
+  --thinkos-blur-card: blur(15px);
+  --thinkos-blur-form: blur(10px);
+  
+  // Border Styling
+  --thinkos-border-subtle: rgba(55, 65, 81, 0.3);
+  --thinkos-border-focus: rgba(55, 65, 81, 0.4);
+  --thinkos-focus-ring: #58bed7;
+}
+
+// Dark mode overrides (if needed)
+[data-theme="dark"] {
+  --thinkos-text-primary: #F8F8F8;
+  --thinkos-text-secondary: #4A4C64;
+  --thinkos-background: linear-gradient(180deg, var(--thinkos-bg-gradient-top) 0%, var(--thinkos-bg-gradient-bottom) 100%);
+}
+
+// Light mode overrides (if needed)
+[data-theme="light"] {
+  --thinkos-text-primary: #0D0D0D;
+  --thinkos-text-secondary: #7a7a7a;
+  --thinkos-background: #F8F8F8;
+}
+
+// Utility classes for common THINK OS patterns
+.thinkos-gradient-bg {
+  background: linear-gradient(180deg, var(--thinkos-bg-gradient-top) 0%, var(--thinkos-bg-gradient-bottom) 100%);
+}
+
+.thinkos-nav-bg {
+  background: rgba(12, 13, 23, var(--thinkos-opacity-90));
+  backdrop-filter: var(--thinkos-blur-nav);
+}
+
+.thinkos-card-bg {
+  background: rgba(35, 35, 41, var(--thinkos-opacity-80));
+  backdrop-filter: var(--thinkos-blur-card);
+}
+
+.thinkos-input-bg {
+  background: var(--thinkos-input-bg);
+  backdrop-filter: var(--thinkos-blur-form);
+}
+
+.thinkos-button-primary {
+  background: var(--thinkos-button-fill);
+  border: 1px solid var(--thinkos-button-stroke);
+  color: var(--thinkos-text-primary);
+}
+
+.thinkos-button-cta {
+  background: var(--thinkos-cta-teal);
+  color: var(--thinkos-gray-900);
+  font-weight: 600;
+}
+
+.thinkos-text-primary {
+  color: var(--thinkos-text-primary);
+}
+
+.thinkos-text-secondary {
+  color: var(--thinkos-text-secondary);
+}
+
+.thinkos-text-muted {
+  color: var(--thinkos-text-muted);
+}

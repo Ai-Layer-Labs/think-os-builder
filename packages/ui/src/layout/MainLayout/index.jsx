@@ -82,11 +82,13 @@ const MainLayout = () => {
                 color='inherit'
                 elevation={0}
                 sx={{
-                    bgcolor: theme.palette.background.default,
+                    background: 'rgba(12, 13, 23, 0.9)',
+                    backdropFilter: 'blur(20px)',
+                    borderBottom: '1px solid rgba(55, 65, 81, 0.3)',
                     transition: leftDrawerOpened ? theme.transitions.create('width') : 'none'
                 }}
             >
-                <Toolbar sx={{ height: `${headerHeight}px`, borderBottom: '1px solid', borderColor: theme.palette.grey[900] + 25 }}>
+                <Toolbar sx={{ height: `${headerHeight}px` }}>
                     <Header handleLeftDrawerToggle={handleLeftDrawerToggle} />
                 </Toolbar>
             </AppBar>

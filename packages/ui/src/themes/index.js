@@ -58,6 +58,17 @@ export const theme = (customization) => {
                 }
             }
         },
+        components: {
+            MuiCssBaseline: {
+                styleOverrides: {
+                    body: {
+                        background: 'linear-gradient(180deg, #0d0d0d 0%, #0A0D21 100%)',
+                        backgroundAttachment: 'fixed',
+                        minHeight: '100vh'
+                    }
+                }
+            }
+        },
         typography: themeTypography(themeOption)
     }
 

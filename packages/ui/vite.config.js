@@ -6,6 +6,9 @@ import dotenv from 'dotenv'
 export default defineConfig(async ({ mode }) => {
     let proxy = undefined
     if (mode === 'development') {
+        // For now, let's use a working backend or disable proxy to see the UI
+        // You can uncomment this when you have a working backend
+        /*
         const serverEnv = dotenv.config({ processEnv: {}, path: '../server/.env' }).parsed
         const serverHost = serverEnv?.['HOST'] ?? 'localhost'
         const serverPort = parseInt(serverEnv?.['PORT'] ?? 3000)
@@ -15,6 +18,18 @@ export default defineConfig(async ({ mode }) => {
                     target: `http://${serverHost}:${serverPort}`,
                     changeOrigin: true
                 }
+            }
+        }
+        */
+        
+        // Option 1: Disable proxy to see the UI without backend errors
+        // proxy = undefined
+        
+        // Option 2: Point to our working mock backend
+        proxy = {
+            '^/api(/|$).*': {
+                target: 'http://localhost:3000',
+                changeOrigin: true
             }
         }
     }

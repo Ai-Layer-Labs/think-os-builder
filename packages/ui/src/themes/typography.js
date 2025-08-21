@@ -5,7 +5,7 @@
 
 export default function themeTypography(theme) {
     return {
-        fontFamily: theme?.customization?.fontFamily,
+        fontFamily: `'Inter', 'neue-haas-unica', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif`,
         h6: {
             fontWeight: 500,
             color: theme.heading,

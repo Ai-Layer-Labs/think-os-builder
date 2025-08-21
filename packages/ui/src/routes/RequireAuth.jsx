@@ -38,6 +38,12 @@ export const RequireAuth = ({ permission, display, children }) => {
 
     // Step 1: Authentication Check
     // Redirect to login if user is not authenticated
+    // TEMPORARY: Allow access for development to see THINK OS UI
+    if (!currentUser && process.env.NODE_ENV === 'development') {
+        console.log('🔧 Development mode: Bypassing authentication to show THINK OS UI')
+        return children
+    }
+    
     if (!currentUser) {
         return <Navigate to='/login' replace state={{ path: location.pathname }} />
     }

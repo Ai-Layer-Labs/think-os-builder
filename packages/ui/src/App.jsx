@@ -9,6 +9,9 @@ import Routes from '@/routes'
 // defaultTheme
 import themes from '@/themes'
 
+// THINK OS styles
+import '@/assets/scss/thinkos-variables.scss'
+
 // project imports
 import NavigationScroll from '@/layout/NavigationScroll'
 
