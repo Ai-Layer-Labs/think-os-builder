@@ -85,6 +85,14 @@ const MainRoutes = {
             )
         },
         {
+            path: '/undefined',
+            element: (
+                <RequireAuth permission={'chatflows:view'}>
+                    <Chatflows />
+                </RequireAuth>
+            )
+        },
+        {
             path: '/chatflows',
             element: (
                 <RequireAuth permission={'chatflows:view'}>
@@ -355,6 +363,14 @@ const MainRoutes = {
         {
             path: '/sso-success',
             element: <SSOSuccess />
+        },
+        {
+            path: '*',
+            element: (
+                <RequireAuth permission={'chatflows:view'}>
+                    <Chatflows />
+                </RequireAuth>
+            )
         }
     ]
 }

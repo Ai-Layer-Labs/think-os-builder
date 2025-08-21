@@ -1,136 +1,193 @@
-// paper & background
-$paper: #ffffff;
+// ==============================|| THINK OS COLOR PALETTE ||============================== //
 
-// primary
-$primaryLight: #e3f2fd;
-$primaryMain: #2196f3;
-$primaryDark: #1e88e5;
-$primary200: #90caf9;
-$primary800: #1565c0;
+// Core Brand Colors
+$thinkos-cta-teal: #58bed7;
+$thinkos-green: #8EE967;
+$thinkos-white: #F8F8F8;
 
-// secondary
-$secondaryLight: #ede7f6;
-$secondaryMain: #673ab7;
-$secondaryDark: #5e35b1;
-$secondary200: #b39ddb;
-$secondary800: #4527a0;
+// Background Gradients
+$thinkos-bg-gradient-top: #0d0d0d;
+$thinkos-bg-gradient-bottom: #0A0D21;
 
-// success Colors
-$successLight: #cdf5d8;
-$success200: #69f0ae;
-$successMain: #00e676;
-$successDark: #00c853;
+// UI Component Colors
+$thinkos-nav-bg: #0C0D17;
+$thinkos-card-bg: #232329;
+$thinkos-input-bg: #16172B;
+$thinkos-chat-entry-bg: #0C0D17;
+$thinkos-button-fill: #16172B;
+$thinkos-button-stroke: #202034;
 
-// error
+// Text Colors
+$thinkos-text-primary: #F8F8F8;
+$thinkos-text-secondary: #4A4C64;
+$thinkos-text-muted: #7a7a7a;
+
+// Enhanced Gray Scale (Custom THINK OS Extensions)
+$thinkos-gray-900: #0b0b0b;
+$thinkos-gray-850: #111111;
+$thinkos-gray-800: #121212;
+$thinkos-gray-750: #181818;
+$thinkos-gray-700: #202034;
+$thinkos-gray-650: #1e1e1e;
+$thinkos-gray-600: #1f1f1f;
+$thinkos-gray-500: #2a2a2a;
+$thinkos-gray-400: #7a7a7a;
+$thinkos-gray-300: #999999;
+$thinkos-gray-200: #b7b7b7;
+$thinkos-gray-100: #ccc;
+$thinkos-gray-50: #e8e8e8;
+
+// Teal Scale
+$thinkos-teal-500: #58bed7;
+$thinkos-teal-600: #4da8c2;
+$thinkos-teal-700: #4292ad;
+
+// Green Scale
+$thinkos-green-500: #8EE967;
+$thinkos-green-600: #7DD856;
+
+// Legacy compatibility (keeping original variable names for Material-UI)
+$paper: $thinkos-white;
+$primaryLight: rgba($thinkos-cta-teal, 0.1);
+$primaryMain: $thinkos-cta-teal;
+$primaryDark: $thinkos-teal-600;
+$primary200: $thinkos-teal-500;
+$primary800: $thinkos-teal-700;
+
+$secondaryLight: rgba($thinkos-green, 0.1);
+$secondaryMain: $thinkos-green;
+$secondaryDark: $thinkos-green-600;
+$secondary200: $thinkos-green-500;
+$secondary800: $thinkos-green-600;
+
+$successLight: rgba($thinkos-green, 0.1);
+$success200: $thinkos-green-500;
+$successMain: $thinkos-green;
+$successDark: $thinkos-green-600;
+
 $errorLight: #f3d2d2;
 $errorMain: #f44336;
 $errorDark: #c62828;
 
-// orange
 $orangeLight: #fbe9e7;
 $orangeMain: #ffab91;
 $orangeDark: #d84315;
 
-// brown
-$tealLight: #76c893;
-$tealMain: #52b69a;
-$tealDark: #34a0a4;
+$tealLight: $thinkos-teal-500;
+$tealMain: $thinkos-cta-teal;
+$tealDark: $thinkos-teal-700;
 
-// warning
 $warningLight: #fff8e1;
 $warningMain: #ffe57f;
 $warningDark: #ffc107;
 
-// grey
-$grey50: #fafafa;
-$grey100: #f5f5f5;
-$grey200: #eeeeee;
-$grey300: #e0e0e0;
-$grey400: #c4c4c4;
-$grey500: #9e9e9e;
-$grey600: #757575;
-$grey700: #616161;
-$grey900: #212121;
+$grey50: $thinkos-gray-50;
+$grey100: $thinkos-gray-100;
+$grey200: $thinkos-gray-200;
+$grey300: $thinkos-gray-300;
+$grey400: $thinkos-gray-400;
+$grey500: $thinkos-gray-500;
+$grey600: $thinkos-gray-600;
+$grey700: $thinkos-gray-700;
+$grey900: $thinkos-gray-900;
 
-// transparent
-$transparent: #ffffff00;
+$transparent: rgba(255, 255, 255, 0);
 
-// ==============================|| DARK THEME VARIANTS ||============================== //
+// ==============================|| DARK THEME VARIANTS (THINK OS STYLE) ||============================== //
 
-// paper & background
-$darkBackground: #191b1f;
-$darkPaper: #191b1f;
+$darkBackground: $thinkos-bg-gradient-top;
+$darkPaper: $thinkos-bg-gradient-bottom;
 
-// dark 800 & 900
-$darkLevel1: #252525; // level 1
-$darkLevel2: #242424; // level 2
+$darkLevel1: $thinkos-gray-800;
+$darkLevel2: $thinkos-gray-900;
 
-// primary dark
-$darkPrimaryLight: #23262c;
-$darkPrimaryMain: #23262c;
-$darkPrimaryDark: #191b1f;
-$darkPrimary200: #c9d4e9;
-$darkPrimary800: #32353b;
+$darkPrimaryLight: $thinkos-card-bg;
+$darkPrimaryMain: $thinkos-input-bg;
+$darkPrimaryDark: $thinkos-button-fill;
+$darkPrimary200: $thinkos-cta-teal;
+$darkPrimary800: $thinkos-nav-bg;
 
-// secondary dark
-$darkSecondaryLight: #454c59;
-$darkSecondaryMain: #7c4dff;
-$darkSecondaryDark: #ffffff;
-$darkSecondary200: #32353b;
-$darkSecondary800: #6200ea;
+$darkSecondaryLight: $thinkos-gray-700;
+$darkSecondaryMain: $thinkos-green;
+$darkSecondaryDark: $thinkos-white;
+$darkSecondary200: $thinkos-gray-700;
+$darkSecondary800: $thinkos-green-600;
 
-// text variants
-$darkTextTitle: #d7dcec;
-$darkTextPrimary: #bdc8f0;
-$darkTextSecondary: #8492c4;
+$darkTextTitle: $thinkos-white;
+$darkTextPrimary: $thinkos-text-primary;
+$darkTextSecondary: $thinkos-text-secondary;
 
-// ==============================|| JAVASCRIPT ||============================== //
+// ==============================|| JAVASCRIPT EXPORTS ||============================== //
 
 :export {
-    // paper & background
-    paper: $paper;
+    // THINK OS Core Colors
+    thinkosCtaTeal: $thinkos-cta-teal;
+    thinkosGreen: $thinkos-green;
+    thinkosWhite: $thinkos-white;
+    thinkosBgGradientTop: $thinkos-bg-gradient-top;
+    thinkosBgGradientBottom: $thinkos-bg-gradient-bottom;
+    thinkosNavBg: $thinkos-nav-bg;
+    thinkosCardBg: $thinkos-card-bg;
+    thinkosInputBg: $thinkos-input-bg;
+    thinkosChatEntryBg: $thinkos-chat-entry-bg;
+    thinkosButtonFill: $thinkos-button-fill;
+    thinkosButtonStroke: $thinkos-button-stroke;
+    thinkosTextPrimary: $thinkos-text-primary;
+    thinkosTextSecondary: $thinkos-text-secondary;
+    thinkosTextMuted: $thinkos-text-muted;
 
-    // primary
+    // THINK OS Gray Scale
+    thinkosGray900: $thinkos-gray-900;
+    thinkosGray850: $thinkos-gray-850;
+    thinkosGray800: $thinkos-gray-800;
+    thinkosGray750: $thinkos-gray-750;
+    thinkosGray700: $thinkos-gray-700;
+    thinkosGray650: $thinkos-gray-650;
+    thinkosGray600: $thinkos-gray-600;
+    thinkosGray500: $thinkos-gray-500;
+    thinkosGray400: $thinkos-gray-400;
+    thinkosGray300: $thinkos-gray-300;
+    thinkosGray200: $thinkos-gray-200;
+    thinkosGray100: $thinkos-gray-100;
+    thinkosGray50: $thinkos-gray-50;
+
+    // THINK OS Teal Scale
+    thinkosTeal500: $thinkos-teal-500;
+    thinkosTeal600: $thinkos-teal-600;
+    thinkosTeal700: $thinkos-teal-700;
+
+    // THINK OS Green Scale
+    thinkosGreen500: $thinkos-green-500;
+    thinkosGreen600: $thinkos-green-600;
+
+    // Legacy compatibility
+    paper: $paper;
     primaryLight: $primaryLight;
     primary200: $primary200;
     primaryMain: $primaryMain;
     primaryDark: $primaryDark;
     primary800: $primary800;
-
-    // secondary
     secondaryLight: $secondaryLight;
     secondary200: $secondary200;
     secondaryMain: $secondaryMain;
     secondaryDark: $secondaryDark;
     secondary800: $secondary800;
-
-    // success
     successLight: $successLight;
     success200: $success200;
     successMain: $successMain;
     successDark: $successDark;
-
-    // error
     errorLight: $errorLight;
     errorMain: $errorMain;
     errorDark: $errorDark;
-
-    // orange
     orangeLight: $orangeLight;
     orangeMain: $orangeMain;
     orangeDark: $orangeDark;
-
-    // orange
     tealLight: $tealLight;
     tealMain: $tealMain;
     tealDark: $tealDark;
-
-    // warning
     warningLight: $warningLight;
     warningMain: $warningMain;
     warningDark: $warningDark;
-
-    // grey
     grey50: $grey50;
     grey100: $grey100;
     grey200: $grey200;
@@ -140,36 +197,22 @@ $darkTextSecondary: #8492c4;
     grey600: $grey600;
     grey700: $grey700;
     grey900: $grey900;
-
-    // ==============================|| DARK THEME VARIANTS ||============================== //
-
-    // paper & background
     darkPaper: $darkPaper;
     darkBackground: $darkBackground;
-
-    // dark 800 & 900
     darkLevel1: $darkLevel1;
     darkLevel2: $darkLevel2;
-
-    // text variants
     darkTextTitle: $darkTextTitle;
     darkTextPrimary: $darkTextPrimary;
     darkTextSecondary: $darkTextSecondary;
-
-    // primary dark
     darkPrimaryLight: $darkPrimaryLight;
     darkPrimaryMain: $darkPrimaryMain;
     darkPrimaryDark: $darkPrimaryDark;
     darkPrimary200: $darkPrimary200;
     darkPrimary800: $darkPrimary800;
-
-    // secondary dark
     darkSecondaryLight: $darkSecondaryLight;
     darkSecondaryMain: $darkSecondaryMain;
     darkSecondaryDark: $darkSecondaryDark;
     darkSecondary200: $darkSecondary200;
     darkSecondary800: $darkSecondary800;
-
-    // transparent
     transparent: $transparent;
 }
